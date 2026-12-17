@@ -5,11 +5,11 @@ name: Node.js CI Pipeline
 on:
   push:
     branches:
-      - main
+      - master
 
   pull_request:
     branches:
-      - main
+      - master
 
 # Define jobs
 jobs:
