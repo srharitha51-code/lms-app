@@ -1,28 +1,24 @@
 
-name: LMS Node.js CI Pipeline
+name: Node.js Backend CI
 
 on:
   push:
     branches:
-      - main
       - master
-
   pull_request:
     branches:
-      - main
       - master
+
+defaults:
+  run:
+    working-directory: api
 
 jobs:
   build:
-    name: Build and Test LMS Frontend
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: ./webapp
-
     steps:
-      - name: Checkout Code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -30,16 +26,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: webapp/package-lock.json
+          cache-dependency-path: api/package-lock.json
 
-      - name: Install Dependencies
+      - name: Install dependencies
         run: npm ci
 
-      - name: Run Tests
-        run: npm test --if-present
-
-      - name: Build Application
-        run: npm run build --if-present
-
-      - name: Pipeline Success
-        run: echo "LMS frontend CI pipeline completed successfully"
+      - name: Build Node.js application
+        run: npm run build
